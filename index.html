@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photobomb Majlis</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f8e8e8;
+  text-align: center;
+  padding: 30px;
+}
+
+h1 {
+  color: #b76e79;
+}
+
+button {
+  background: #b76e79;
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+video {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📸 Photobomb Majlis</h1>
+<p>Faris & Nurshafiqah</p>
+
+<video id="video" autoplay></video>
+<br>
+
+<button onclick="takePhoto()">Ambil Gambar</button>
+
+<p>Selepas ambil gambar, upload ke link di bawah 👇</p>
+
+<a href="https://docs.google.com/forms/d/e/1FAIpQLScj3RyGRF4msGMYLKVY0Em1rKuCTpkPYiCdw3WEtlBPPDp5Bg/viewform?usp=header" target="_blank">
+Upload Gambar
+</a>
+
+<script>
+// buka camera
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+  document.getElementById('video').srcObject = stream;
+});
+
+function takePhoto() {
+  alert("Screenshot ambil gambar (guna button phone camera). Lepas tu upload!");
+}
+</script>
+
+</body>
+</html>
